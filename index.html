@@ -1315,10 +1315,4 @@ Render.draw = function (s) {
 
 if (location.protocol.startsWith('http') && !analyticsOn) {
   Promise.all([import(CDN + 'firebase-app.js'), import(CDN + 'firebase-analytics.js')]).then(async ([A, N]) => {
-    const app = A.getApps()[0] || A.initializeApp(firebaseConfig);
-    if (await N.isSupported()) { N.getAnalytics(app); analyticsOn = true; }
-  }).catch(e => console.warn('Аналитика не загрузилась:', e));
-}
-</script>
-</body>
-</html>
+    
